@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>USD ↔ RWF Converter</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.box {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    width: 300px;
+}
+
+h2 {
+    text-align: center;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #3b82f6;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2563eb;
+}
+
+.result {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.rate {
+    font-size: 12px;
+    text-align: center;
+    opacity: 0.8;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>USD ↔ RWF</h2>
+
+    <input type="number" id="amount" placeholder="Enter amount">
+
+    <select id="type">
+        <option value="usdToRwf">USD → RWF</option>
+        <option value="rwfToUsd">RWF → USD</option>
+    </select>
+
+    <button onclick="convert()">Convert</button>
+
+    <div class="result" id="result">Result</div>
+
+    <div class="rate">1 USD = 1300 RWF (example rate)</div>
+</div>
+
+<script>
+let rate = 1300;
+
+function convert() {
+    let amount = document.getElementById("amount").value;
+    let type = document.getElementById("type").value;
+    let result = document.getElementById("result");
+
+    if (!amount) {
+        result.innerText = "Enter a number";
+        return;
+    }
+
+    if (type === "usdToRwf") {
+        result.innerText = amount + " USD = " + (amount * rate).toFixed(2) + " RWF";
+    } else {
+        result.innerText = amount + " RWF = " + (amount / rate).toFixed(2) + " USD";
+    }
+}
+</script>
+
+</body>
+</html>
